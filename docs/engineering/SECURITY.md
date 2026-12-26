@@ -1,0 +1,8 @@
+# Security and privacy
+Threats: stolen phone, abusive partner, guessed IDs, invite replay, compromised credentials, developer access, logs, third-party SDKs, backup leakage and stale caches.
+
+Controls: TLS; platform secure storage for local encryption keys; encrypted SQLite verified on physical device; server envelope encryption with reviewed key management and rotation; least privilege; RLS plus service authorization; separate accounts; expiring hashed single-use invitations; explicit category consent; no sensitive push text or analytics; no production data in test environments. Do not claim end-to-end encryption unless keys and threat model substantiate it. Hosting operators may have infrastructure access; disclose limitations.
+
+Owner can revoke grants immediately on server, review recipients, export and delete. Avoid persistent partner cache initially. Revocation cannot erase information already seen. Reauthenticate for export/deletion; temporary exports expire. Define backup retention and deletion SLA before real data. No external AI health-data transmission without separate informed consent and review. Local-only mode cannot provide remote sharing without changing privacy model.
+
+Gate: cross-account IDOR, RLS bypass, token replay, expired grant, revocation, cache, log redaction, device lock, restore and deletion tests pass; owner approves privacy notice. Review Canadian privacy obligations before public release; clinical/regulatory review before medical claims. Incident plan: disable affected access, rotate credentials, investigate minimal logs, notify affected users as appropriate.

@@ -1,0 +1,2 @@
+# Project status
+Planning package drafted; not owner-approved. No application code, database, GitHub repository or deployment created. Next task: T00-01 review scope and decisions with cycle owner, then T00-02 technical spike. All implementation tasks pending. Planning gaps: branding, platform, privacy mode, hosting budget, key management, clinical review, distribution and exact integration availability. Update this file with task ID, branch, commits, tests, blockers and next action at each handoff.

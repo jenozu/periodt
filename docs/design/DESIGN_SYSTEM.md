@@ -1,0 +1,4 @@
+# Design system
+Proposed palette: warm off-white #FFF7F8, ink #54353E, rose #D46B85, lavender #B6A0CD, sage #91B9A7. These are draft tokens, not approved branding; verify contrast before use. Use system typography, 44pt minimum touch targets, dynamic type, reduced motion and screen reader labels. Never rely on color alone for cycle phases. Distinguish observed vs estimated via labels and patterns.
+
+Components: cycle wheel, calendar cell, date range card, symptom chip, severity control, daily check-in, chart with accessible table, consent toggle, empty/error/loading states, privacy notice, support card. Bottom tabs: Today, Calendar, Log, Insights, Partner. Health, Journal and Settings reachable from secondary navigation. Partner UI uses separate navigation and never exposes owner-only tabs. Validate with cycle owner before high-fidelity design.
