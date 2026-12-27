@@ -1,17 +1,19 @@
 # Decision register
-All entries proposed; no user approval assumed.
+Owner direction approved 2026-12-26. Technical candidates remain subject to T00-02; cycle-owner consent is not implied.
 
-| ID | Proposal | Status / alternative |
+| ID | Decision | Status |
 |---|---|---|
-| D01 | iOS-first Expo native app | open; PWA or Android-first possible |
-| D02 | Neon + Vercel + Drizzle | open; local-only or alternative backend |
-| D03 | Better Auth candidate | open; verify native session support |
-| D04 | encrypted SQLite native build | open; physical device spike |
-| D05 | separate accounts, deny-default sharing | required privacy baseline |
-| D06 | no real data before G0 | required |
-| D07 | app name and visual style | open; ask cycle owner |
-| D08 | hosting budget and distribution | open; verify current pricing and Apple requirements |
-| D09 | local-only vs cloud sync | open; materially affects privacy architecture |
-| D10 | key management, backup retention and deletion SLA | blocking before real data |
-| D11 | clinical review and wearable API access | blocking relevant later releases |
-| D12 | initial feature preferences and sharing categories | cycle owner approval required |
+| D01 | Installable PWA, iPhone Safari primary | approved |
+| D02 | Neon + Vercel + Drizzle, Next.js full stack | proposed; validate free tiers |
+| D03 | Better Auth | candidate; validate browser sessions and invite-only access |
+| D04 | IndexedDB + Web Crypto instead of native SQLite | candidate; validate key lifecycle and offline durability |
+| D05 | Separate accounts, deny-default sharing | required |
+| D06 | Synthetic data only before G0 | required |
+| D07 | Periodt; selectable custom themes | approved |
+| D08 | Private two-user distribution; free wherever possible | approved; no paid commitments |
+| D09 | Encrypted cloud + offline | approved direction; encryption threat model pending |
+| D10 | Key management, backup retention, deletion SLA | blocking before real data |
+| D11 | Clinical review and wearable API access | blocking relevant releases |
+| D12 | Initial preferences and sharing categories | cycle-owner approval required |
+
+Public source repository is distinct from private application access; visibility unchanged. No public registration, health data, credentials or production exports in GitHub. PWA limitations may require future native companion or revised integration scope; retain roadmap without promising feasibility.
