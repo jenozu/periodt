@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="rose">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9eef3"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Periodt · Offline lab</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">PERIODT / TECHNICAL SPIKE</p><h1>Offline lab</h1><p>Synthetic fixtures only. This is not the period tracking app.</p></header>
+<section aria-labelledby="connection"><h2 id="connection">App shell</h2><p id="network" role="status">Checking connection…</p><p id="worker" role="status">Checking offline readiness…</p></section>
+<section aria-labelledby="appearance"><h2 id="appearance">Appearance</h2>
+<label for="theme">Theme</label><select id="theme"><option value="rose">Rose</option><option value="midnight">Midnight</option><option value="sage">Sage</option></select></section>
+<section aria-labelledby="vault"><h2 id="vault">Encrypted fixture vault</h2><p>Use an invented test passphrase. No health information can be entered; only predefined fixtures are saved.</p>
+<label for="passphrase">Test passphrase (12+ characters)</label><input id="passphrase" type="password" minlength="12" autocomplete="off" spellcheck="false">
+<div class="actions"><button id="unlock">Create / unlock</button><button id="lock" disabled>Lock</button></div>
+<p id="vault-status" role="status">Locked</p>
+<div class="actions"><button id="save" disabled>Create fixture</button><button id="edit" disabled>Edit fixture</button><button id="read" disabled>Read fixture</button></div>
+<p id="fixture" role="status">No fixture loaded.</p>
+<button id="purge" class="secondary" disabled>Simulate logout and erase local vault</button>
+<p class="small">Lock keeps ciphertext; simulated logout erases records, outbox and salt. Browser storage may be evicted.</p>
+</section>
+</main></body></html>

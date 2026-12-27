@@ -40,3 +40,9 @@ Original feature mapping retained below; requirement IDs link to PRD and backlog
 - MVP 10: R10-01, R10-02, R10-03, R10-04
 
 Competitor claims inherited from prior research; not independently reverified in this package.
+
+## T00-02 Batch A evidence (2026-12-27)
+- R00-02 / S01 and S09: Next shell, manifest and themes; automated evidence passed, physical iPhone pending.
+- R00-03, R01-06 / S02: synthetic encrypted IndexedDB records/outbox and offline persistence; not production key management or sync.
+- R07-01 / S09: three prototype themes, contrast and reduced motion checks; full customization remains pending.
+See [Batch A evidence](../planning/T00-02-BATCH-A.md). No requirement marked implemented or removed.

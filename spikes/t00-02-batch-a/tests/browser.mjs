@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
+try{
+ console.log('Browser:',browser.version());
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const page=await context.newPage(),base='http://127.0.0.1:4173/';
+ const errors=[];page.on('pageerror',err=>errors.push(err.message));
+ const response=await page.goto(base);assert.equal(response.status(),200);
+ assert.ok(response.headers()['content-security-policy'].includes("default-src 'none'"));
+ await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+ const phrase='browser-synthetic-passphrase';
+ await page.selectOption('#theme','midnight');
+ await page.fill('#passphrase',phrase);await page.click('#unlock');
+ await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('Unlocked'));
+ await page.click('#save');await page.waitForFunction(()=>document.querySelector('#fixture').textContent.includes('revision 1 saved'));
+ await context.setOffline(true);
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#network').textContent.includes('offline'));
+ assert.equal(await page.locator('#theme').inputValue(),'midnight');
+ assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
+ assert.equal(await page.locator('#save').isDisabled(),true);
+ await page.fill('#passphrase','wrong-synthetic-passphrase');await page.click('#unlock');
+ await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('Operation failed'));
+ await page.fill('#passphrase',phrase);await page.click('#unlock');
+ await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('Unlocked'));
+ await page.click('#read');await page.waitForFunction(()=>document.querySelector('#fixture').textContent.includes('revision 1 loaded'));
+ await page.click('#edit');await page.waitForFunction(()=>document.querySelector('#fixture').textContent.includes('revision 2 saved'));
+ await page.reload();await page.fill('#passphrase',phrase);await page.click('#unlock');
+ await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('Unlocked'));
+ await page.click('#read');await page.waitForFunction(()=>document.querySelector('#fixture').textContent.includes('revision 2 loaded'));
+ const raw=await page.evaluate(async()=>{
+  const req=indexedDB.open('periodt-batch-a-synthetic-v1',1);const db=await new Promise((r,j)=>{req.onsuccess=()=>r(req.result);req.onerror=()=>j(req.error);});
+  const tx=db.transaction(['records','outbox'],'readonly');
+  const rows=await Promise.all(['records','outbox'].map(n=>new Promise((r,j)=>{const q=tx.objectStore(n).getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);})));
+  db.close();return rows.map(a=>a.map(e=>({fields:Object.keys(e).sort(),iv:[...e.iv],text:new TextDecoder().decode(e.ciphertext)})));
+ });
+ assert.equal(raw[0].length,1);assert.equal(raw[1].length,2);
+ for(const e of raw.flat()){assert.deepEqual(e.fields,['ciphertext','id','iv','version']);assert.ok(!e.text.includes('SYNTHETIC_ONLY'));}
+ assert.notDeepEqual(raw[1][0].iv,raw[1][1].iv);
+ const keys=await page.evaluate(async()=>{const c=await caches.open('periodt-batch-a-shell-v1');return (await c.keys()).map(r=>new URL(r.url).pathname);});assert.equal(keys.length,10);assert.ok(!keys.some(k=>k.startsWith('/api')));
+ await page.click('#purge');await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('erased'));
+ await page.fill('#passphrase',phrase);await page.click('#unlock');await page.waitForFunction(()=>document.querySelector('#vault-status').textContent.includes('Unlocked'));
+ await page.click('#read');await page.waitForFunction(()=>document.querySelector('#fixture').textContent==='No fixture exists.');
+ await page.click('#save');await page.waitForFunction(()=>document.querySelector('#fixture').textContent.includes('revision 1 saved'));
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: Next shell, service worker, offline reload/edit, wrong-key rejection, ciphertext/outbox inspection, purge, theme persistence, reduced motion, mobile viewport.');
+ await context.close();
+}finally{await browser.close();}
