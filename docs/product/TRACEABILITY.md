@@ -46,3 +46,9 @@ Competitor claims inherited from prior research; not independently reverified in
 - R00-03, R01-06 / S02: synthetic encrypted IndexedDB records/outbox and offline persistence; not production key management or sync.
 - R07-01 / S09: three prototype themes, contrast and reduced motion checks; full customization remains pending.
 See [Batch A evidence](../planning/T00-02-BATCH-A.md). No requirement marked implemented or removed.
+
+## T00-02 Batch B evidence (2026-12-29)
+- R00-02, R00-03 / S03-S04: isolated Better Auth and Drizzle/PostgreSQL spike; invite-only enrollment, separate identities, session rejection, actual restricted-role RLS and pooled actor test passed locally; hosted Neon and real browser acceptance pending.
+- R00-04 / S03-S04: synthetic negative authorization tests, no production credentials; threat, retention/deletion and recovery gates not closed.
+- R03-01, R03-02, R03-05 / S03-S04: synthetic separate partner enrollment, pairing, category-specific deny-default projections, expiry and revocation; no real consent, dashboard, notifications or production sharing enabled. Private records excluded; complete feature implementations remain pending.
+See [Batch B evidence](../planning/T00-02-BATCH-B.md). No requirement marked implemented or removed.
